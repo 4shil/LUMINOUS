@@ -1,0 +1,18 @@
+# Safety
+
+Amadeus DMX is built to be safe by default. These are the layers, from the flash limit to the laser guard. How they sit in the code: [architecture.md](architecture.md#safety-layers).
+
+- **Strobing:** the show strobes as a lighting operator does: a build-up into a drop climbs 1/4 → 1/8 → 1/16 → 1/32 notes, the 1/4 and 1/8 notes on the dimmer exactly on the beat, the 1/16 and 1/32 notes as a real strobe on the fixtures' own strobe channels (their dimmer open; a light without one strobes on its dimmer at most 10 times a second). Now and then a dimmed part of the rig strobes gently in its colour. Snare rolls and fills flash on every hit, each light at most 10 times a second. The moving heads' strobe (drops, peaks, named shows like Prydz Tomorrow) flashes on the beat grid. Nothing chops along with synth stutters. A strobe channel plays a rate never faster than asked where the library gives its speeds (where it doesn't, its values are read on the slow side, 1 to 25 Hz assumed). Warn an audience about strobe effects.
+- **Flash limit (opt-in):** off by default. Switch on *Limit flashes* in the apps' Settings › General (`config/flash-limit.json`, for every set; or a set's own `safety.limit_flashes: true` with its `max_flash_hz`) and no light flashes faster than the limit: 4 a second is the stage guideline for flashing light, 3 the stricter photosensitive-epilepsy one. Then every flash plays on the dimmer, on the beat, the strobe channels stay quiet, the ladder stops where the limit is and the gentle strobe is left out. Use it for an audience that needs it.
+- **Strobe-free:** `safety.strobe_free` (setup page: *Strobe-free*) leaves out every flash: the strobe fixtures stay dark, there are no white flashes on the big hits, and snare rolls build in steady steps. Only the single hit on a drop remains.
+- **Eye safety:** `stage.eye_safety` (off by default; turn on for lasers or very bright beams) keeps beams towards the audience out of eye height, and heads go dark while crossing that band.
+- **Powerful beams:** a Sharpy, a 10R beam or any other high-output head plays with real lights as it does in the visualiser. For a rig bright enough to hurt eyes, turn on *Eye safety* above, and never aim beams into the audience at eye height.
+- **No single point:** focus and cross looks aim the heads around a spot about 1.5 m wide instead of all into one point, and the cinematic "all on the DJ" picture rings the light above the DJ's head.
+- **Zones:** draw keep-out, keep-in and laser safety zones in the rig editor (Mac app). Keep-out zones are physical stops for the head motors: a beam never sweeps into them.
+- **Laser guard:** the last step of every frame. A laser pattern that would enter a laser zone is raised, then shrunk, then blanked. With real lights, a set with lasers needs at least one laser zone or its lasers stay dark. This is a software layer on top of the laser's masking plate, scan-fail safety and E-stop, never a replacement.
+- **Brightness limiter:** for testing and setting up without eye strain, a ceiling on every light, shared by the show, the light test, Identify and the setup tools. It limits rather than scales (at 70 % a light at 50 % stays at 50 %) and is impossible to miss: the app shows it in its toolbar and a striped banner on every page, and it starts at 100 % each time the app opens.
+- **Smoke:** `safety.max_fog` caps how much haze the show makes; bursts are sized to the machine's output and the room's volume.
+- **`master`** scales every dimmer.
+
+Lighting can hurt people: strobes and flashes can trigger seizures, and lasers can blind. The safety
+features here are aids, not guarantees; you are responsible for your rig and your audience.
