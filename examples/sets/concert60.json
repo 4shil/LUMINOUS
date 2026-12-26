@@ -1,0 +1,506 @@
+{
+  "description": "60\u00d7 Martin MAC Encore Performance, concert stage 16 m: 24 overhead, 12 at the back, 10 on the front edge, 7 per side tower; visualiser only; 10 lasers (Laserworld CS-1000RGB Mk3)",
+  "artnet": {
+    "ip": "127.0.0.1",
+    "port": 6454,
+    "fps": 40
+  },
+  "safety": {
+    "max_flash_hz": 4,
+    "master": 1,
+    "allow_fast_strobe": false
+  },
+  "fixtures": [
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top1",
+      "universe": 1,
+      "address": 1
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top2",
+      "universe": 1,
+      "address": 39
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top3",
+      "universe": 1,
+      "address": 77
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top4",
+      "universe": 1,
+      "address": 115
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top5",
+      "universe": 1,
+      "address": 153
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top6",
+      "universe": 1,
+      "address": 191
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top7",
+      "universe": 1,
+      "address": 229
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top8",
+      "universe": 1,
+      "address": 267
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top9",
+      "universe": 1,
+      "address": 305
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top10",
+      "universe": 1,
+      "address": 343
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top11",
+      "universe": 1,
+      "address": 381
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top12",
+      "universe": 1,
+      "address": 419
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top13",
+      "universe": 1,
+      "address": 457
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top14",
+      "universe": 2,
+      "address": 1
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top15",
+      "universe": 2,
+      "address": 39
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top16",
+      "universe": 2,
+      "address": 77
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top17",
+      "universe": 2,
+      "address": 115
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top18",
+      "universe": 2,
+      "address": 153
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top19",
+      "universe": 2,
+      "address": 191
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top20",
+      "universe": 2,
+      "address": 229
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top21",
+      "universe": 2,
+      "address": 267
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top22",
+      "universe": 2,
+      "address": 305
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top23",
+      "universe": 2,
+      "address": 343
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "top24",
+      "universe": 2,
+      "address": 381
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back1",
+      "universe": 2,
+      "address": 419
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back2",
+      "universe": 2,
+      "address": 457
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back3",
+      "universe": 3,
+      "address": 1
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back4",
+      "universe": 3,
+      "address": 39
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back5",
+      "universe": 3,
+      "address": 77
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back6",
+      "universe": 3,
+      "address": 115
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back7",
+      "universe": 3,
+      "address": 153
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back8",
+      "universe": 3,
+      "address": 191
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back9",
+      "universe": 3,
+      "address": 229
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back10",
+      "universe": 3,
+      "address": 267
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back11",
+      "universe": 3,
+      "address": 305
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "back12",
+      "universe": 3,
+      "address": 343
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front1",
+      "universe": 3,
+      "address": 381
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front2",
+      "universe": 3,
+      "address": 419
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front3",
+      "universe": 3,
+      "address": 457
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front4",
+      "universe": 4,
+      "address": 1
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front5",
+      "universe": 4,
+      "address": 39
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front6",
+      "universe": 4,
+      "address": 77
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front7",
+      "universe": 4,
+      "address": 115
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front8",
+      "universe": 4,
+      "address": 153
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front9",
+      "universe": 4,
+      "address": 191
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "front10",
+      "universe": 4,
+      "address": 229
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL1",
+      "universe": 4,
+      "address": 267
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL2",
+      "universe": 4,
+      "address": 305
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL3",
+      "universe": 4,
+      "address": 343
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL4",
+      "universe": 4,
+      "address": 381
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL5",
+      "universe": 4,
+      "address": 419
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL6",
+      "universe": 4,
+      "address": 457
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerL7",
+      "universe": 5,
+      "address": 1
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR1",
+      "universe": 5,
+      "address": 39
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR2",
+      "universe": 5,
+      "address": 77
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR3",
+      "universe": 5,
+      "address": 115
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR4",
+      "universe": 5,
+      "address": 153
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR5",
+      "universe": 5,
+      "address": 191
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR6",
+      "universe": 5,
+      "address": 229
+    },
+    {
+      "fixture": "martin/mac-encore-performance",
+      "mode": "CLD",
+      "id": "towerR7",
+      "universe": 5,
+      "address": 267
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 305,
+      "id": "ltop1"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 318,
+      "id": "ltop2"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 331,
+      "id": "ltop3"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 344,
+      "id": "ltop4"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 357,
+      "id": "lback1"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 370,
+      "id": "lback2"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 383,
+      "id": "lback3"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 396,
+      "id": "lback4"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 409,
+      "id": "ltower1"
+    },
+    {
+      "fixture": "laserworld/cs-1000rgb-mk3",
+      "mode": "13ch",
+      "universe": 5,
+      "address": 422,
+      "id": "ltower2"
+    }
+  ],
+  "director": "openai"
+}

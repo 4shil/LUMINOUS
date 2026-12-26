@@ -1,0 +1,226 @@
+{
+  "description": "Showcase: 10 popular fixtures (Sharpy, Pointe, MAC Aura, Intimidator Spot, Katana, COLORband PiX-M, PIXBAR 600, Atomic 3000 LED, FLAT PRO 18, Sunstrip) on four trusses",
+  "artnet": {
+    "ip": "127.0.0.1",
+    "port": 6454,
+    "fps": 40
+  },
+  "safety": {
+    "max_flash_hz": 4,
+    "master": 1.0,
+    "allow_fast_strobe": false
+  },
+  "fixtures": [
+    {
+      "fixture": "claypaky/sharpy",
+      "mode": "Vector",
+      "id": "sharpy1",
+      "universe": 1,
+      "address": 1
+    },
+    {
+      "fixture": "claypaky/sharpy",
+      "mode": "Vector",
+      "id": "sharpy2",
+      "universe": 1,
+      "address": 21
+    },
+    {
+      "fixture": "claypaky/sharpy",
+      "mode": "Vector",
+      "id": "sharpy3",
+      "universe": 1,
+      "address": 41
+    },
+    {
+      "fixture": "claypaky/sharpy",
+      "mode": "Vector",
+      "id": "sharpy4",
+      "universe": 1,
+      "address": 61
+    },
+    {
+      "fixture": "martin/mac-aura",
+      "mode": "Extended",
+      "id": "aura1",
+      "universe": 1,
+      "address": 81
+    },
+    {
+      "fixture": "martin/mac-aura",
+      "mode": "Extended",
+      "id": "aura2",
+      "universe": 1,
+      "address": 106
+    },
+    {
+      "fixture": "martin/atomic-3000-led",
+      "mode": "Extended",
+      "id": "strobe1",
+      "universe": 2,
+      "address": 103
+    },
+    {
+      "fixture": "martin/atomic-3000-led",
+      "mode": "Extended",
+      "id": "strobe2",
+      "universe": 2,
+      "address": 117
+    },
+    {
+      "fixture": "showtec/sunstrip-active",
+      "mode": "10chMode",
+      "id": "sunstrip1",
+      "universe": 2,
+      "address": 131
+    },
+    {
+      "fixture": "showtec/sunstrip-active",
+      "mode": "10chMode",
+      "id": "sunstrip2",
+      "universe": 2,
+      "address": 141
+    },
+    {
+      "fixture": "robe/pointe",
+      "mode": "30ch",
+      "id": "pointe1",
+      "universe": 1,
+      "address": 131
+    },
+    {
+      "fixture": "robe/pointe",
+      "mode": "30ch",
+      "id": "pointe2",
+      "universe": 1,
+      "address": 161
+    },
+    {
+      "fixture": "robe/pointe",
+      "mode": "30ch",
+      "id": "pointe3",
+      "universe": 1,
+      "address": 191
+    },
+    {
+      "fixture": "robe/pointe",
+      "mode": "30ch",
+      "id": "pointe4",
+      "universe": 1,
+      "address": 221
+    },
+    {
+      "fixture": "dts/katana",
+      "mode": "Extended",
+      "id": "katana1",
+      "universe": 1,
+      "address": 251
+    },
+    {
+      "fixture": "dts/katana",
+      "mode": "Extended",
+      "id": "katana2",
+      "universe": 1,
+      "address": 315
+    },
+    {
+      "fixture": "chauvet/colorband-pix-m",
+      "mode": "42ch",
+      "id": "pixm1",
+      "universe": 1,
+      "address": 379
+    },
+    {
+      "fixture": "chauvet/colorband-pix-m",
+      "mode": "42ch",
+      "id": "pixm2",
+      "universe": 1,
+      "address": 421
+    },
+    {
+      "fixture": "chauvet/colorband-pix-m",
+      "mode": "42ch",
+      "id": "pixm3",
+      "universe": 1,
+      "address": 463
+    },
+    {
+      "fixture": "chauvet/colorband-pix-m",
+      "mode": "42ch",
+      "id": "pixm4",
+      "universe": 2,
+      "address": 1
+    },
+    {
+      "fixture": "cameo/pixbar-600-pro",
+      "mode": "78-CH",
+      "id": "pixbar1",
+      "universe": 2,
+      "address": 151
+    },
+    {
+      "fixture": "cameo/pixbar-600-pro",
+      "mode": "78-CH",
+      "id": "pixbar2",
+      "universe": 2,
+      "address": 229
+    },
+    {
+      "fixture": "cameo/pixbar-600-pro",
+      "mode": "78-CH",
+      "id": "pixbar3",
+      "universe": 2,
+      "address": 307
+    },
+    {
+      "fixture": "cameo/pixbar-600-pro",
+      "mode": "78-CH",
+      "id": "pixbar4",
+      "universe": 2,
+      "address": 385
+    },
+    {
+      "fixture": "cameo/flat-pro-18",
+      "mode": "8ch",
+      "id": "flat1",
+      "universe": 1,
+      "address": 505
+    },
+    {
+      "fixture": "cameo/flat-pro-18",
+      "mode": "8ch",
+      "id": "flat2",
+      "universe": 2,
+      "address": 463
+    },
+    {
+      "fixture": "chauvet/intimidator-spot-375z-irc",
+      "mode": "15ch",
+      "id": "spotL1",
+      "universe": 2,
+      "address": 43
+    },
+    {
+      "fixture": "chauvet/intimidator-spot-375z-irc",
+      "mode": "15ch",
+      "id": "spotL2",
+      "universe": 2,
+      "address": 58
+    },
+    {
+      "fixture": "chauvet/intimidator-spot-375z-irc",
+      "mode": "15ch",
+      "id": "spotR1",
+      "universe": 2,
+      "address": 73
+    },
+    {
+      "fixture": "chauvet/intimidator-spot-375z-irc",
+      "mode": "15ch",
+      "id": "spotR2",
+      "universe": 2,
+      "address": 88
+    }
+  ],
+  "director": "openai"
+}

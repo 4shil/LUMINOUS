@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINOUS — Pro 3D Lighting Console</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+  <!-- Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 for Real-Time 3D Volumetric Stage Visualiser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/css/console.css" />
+</head>
+<body class="studio-backdrop min-h-screen w-full overflow-x-hidden">
+
+  <!-- FULL-SCREEN EDGE-TO-EDGE OBSIDIAN CONSOLE SHELL -->
+  <div class="console-shell w-full min-h-screen p-2.5 sm:p-3.5 lg:p-4 flex flex-col lg:flex-row gap-3.5 lg:gap-4 relative">
+
+    <!-- LEFT FLOATING VERTICAL ICON RAIL (SIGNATURE OBSIDIAN DOCK) -->
+    <aside class="lg:w-[70px] shrink-0 bg-[#131316]/95 border border-white/[0.06] rounded-[24px] py-3 lg:py-5 px-3 lg:px-0 flex lg:flex-col items-center justify-between gap-3 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] z-30">
+      <!-- Top Brand Mark (Dual Bowtie Prism Emblem) -->
+      <button
+        type="button"
+        onclick="switchView('overview')"
+        title="LUMINOUS Console"
+        class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] flex items-center justify-center transition-all active:scale-95 shrink-0"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 5.5L12 12L4 18.5V5.5Z" fill="#ffffff" />
+          <path d="M20 5.5L12 12L20 18.5V5.5Z" fill="#6ca0ff" />
+        </svg>
+      </button>
+
+      <!-- Main Navigation Rail Buttons -->
+      <nav class="flex lg:flex-col items-center gap-1.5 sm:gap-2 overflow-x-auto lg:overflow-visible">
+        <button
+          type="button"
+          data-nav="overview"
+          onclick="switchView('overview')"
+          title="Overview"
+          class="rail-nav-btn rail-btn-active w-11 h-11 rounded-[15px] flex items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        </button>
+
+        <button
+          type="button"
+          data-nav="visualiser"
+          onclick="switchView('visualiser')"
+          title="3D Live Stage Visualiser"
+          class="rail-nav-btn w-11 h-11 rounded-[15px] text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </button>
+
+        <button
+          type="button"
+          data-nav="fixtures"
+          onclick="switchView('fixtures')"
+          title="Fixtures Patch & Rig"
+          class="rail-nav-btn relative w-11 h-11 rounded-[15px] text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span id="nav-dirty-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="dmx"
+          onclick="switchView('dmx')"
+          title="DMX Output & AI Director"
+          class="rail-nav-btn w-11 h-11 rounded-[15px] text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </button>
+
+        <button
+          type="button"
+          data-nav="safety"
+          onclick="switchView('safety')"
+          title="Stage Dimensions & Safety"
+          class="rail-nav-btn w-11 h-11 rounded-[15px] text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition-all duration-200 shrink-0"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+      </nav>
+
+      <!-- Bottom Emergency Blackout Switch -->
+      <button
+        type="button"
+        id="rail-blackout-btn"
+        onclick="toggleBlackout()"
+        title="Emergency DMX Blackout"
+        class="w-11 h-11 rounded-[15px] text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center transition-all shrink-0"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+      </button>
+    </aside>
+
+    <!-- MAIN WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col gap-4">
+
+      <!-- TOP HEADER BAR -->
+      <header class="flex flex-wrap items-center justify-between gap-3 px-1 pt-0.5">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 id="page-title" class="text-[26px] sm:text-[28px] font-semibold tracking-tight text-white leading-none">
+            Overview
+          </h1>
+          <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161619] border border-white/[0.065] text-xs">
+            <span id="header-ws-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="header-track-name" class="text-zinc-200 font-medium max-w-[200px] truncate">Connecting…</span>
+            <span class="text-zinc-600">·</span>
+            <span id="header-bpm" class="font-mono text-zinc-300">— BPM</span>
+            <span id="header-timecode" class="font-mono text-zinc-400 tabular-nums">0:00 / 0:00</span>
+          </div>
+          <span id="header-limiter-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono text-amber-300">
+            ⚠ Limiter <span id="header-limiter-pct">100%</span>
+          </span>
+        </div>
+
+        <!-- Right Header Controls -->
+        <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+          <!-- Global Search Pill -->
+          <div class="relative w-full sm:w-56 md:w-64">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              id="global-search"
+              type="text"
+              placeholder="Search fixtures, cues..."
+              oninput="handleGlobalSearch(this.value)"
+              class="w-full h-11 pl-10 pr-4 rounded-full bg-[#161619] border border-white/[0.065] text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#6ca0ff]/60 transition-colors"
+            />
+            <div id="search-results" class="hidden absolute left-0 right-0 top-12 z-50 rounded-2xl bg-[#16161b] border border-white/[0.1] shadow-2xl p-2 space-y-1 max-h-64 overflow-y-auto"></div>
+          </div>
+
+          <!-- Active Rig Profile Pill -->
+          <button
+            type="button"
+            onclick="switchView('fixtures')"
+            class="h-11 pl-2 pr-3.5 rounded-full bg-[#161619] hover:bg-[#1c1c21] border border-white/[0.065] flex items-center gap-2.5 transition-colors text-left"
+          >
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#6ca0ff] via-violet-500 to-fuchsia-500 flex items-center justify-center text-xs font-bold text-white shadow-inner">
+              L
+            </div>
+            <div class="leading-tight hidden md:block">
+              <div id="header-rig-name" class="text-xs font-medium text-zinc-100">loading…</div>
+              <div id="header-dmx-ip" class="text-[10px] font-mono text-zinc-500">Art-Net · —</div>
+            </div>
+            <svg class="w-3.5 h-3.5 text-zinc-500 hidden md:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <!-- Upload Music Button + Hidden File Input -->
+          <div class="relative">
+            <input id="track-file-input" type="file" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac,.aiff,.aif,audio/*" class="hidden" onchange="handleTrackFileSelect(this.files)" />
+            <button
+              type="button"
+              id="header-upload-btn"
+              onclick="toggleTrackMenu()"
+              title="Upload or switch music track"
+              class="h-11 px-3.5 rounded-full bg-[#161619] hover:bg-[#1e1e23] border border-white/[0.065] flex items-center gap-2 text-xs font-medium text-zinc-200 transition-all active:scale-95"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span class="hidden sm:inline">Music</span>
+            </button>
+            <div id="track-menu" class="hidden absolute right-0 top-12 z-50 w-72 rounded-2xl bg-[#16161b]/95 backdrop-blur-xl border border-white/[0.1] shadow-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Music Tracks</span>
+                <button type="button" onclick="document.getElementById('track-file-input').click()" class="px-2.5 py-1 rounded-full bg-[#6ca0ff] hover:bg-[#82b1ff] text-[#09090b] text-[11px] font-semibold transition-colors">+ Upload</button>
+              </div>
+              <div id="track-drop-inline" onclick="document.getElementById('track-file-input').click()" class="rounded-xl border border-dashed border-white/[0.16] hover:border-[#6ca0ff]/70 bg-[#111114] px-3 py-3 text-center text-[11px] text-zinc-400 cursor-pointer transition-colors">
+                Drop MP3 / WAV / FLAC here or click
+              </div>
+              <div id="track-upload-status" class="hidden text-[11px] font-mono text-amber-300 px-1"></div>
+              <div id="track-list" class="max-h-48 overflow-y-auto space-y-1"></div>
+            </div>
+          </div>
+
+          <!-- Auto Sync Pill -->
+          <button
+            type="button"
+            id="header-autosync-btn"
+            onclick="triggerAutoSync()"
+            title="Sync all lights automatically to the live beat & music"
+            class="h-11 px-3.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-300 transition-all active:scale-95"
+          >
+            <span id="header-autosync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+            <span class="hidden md:inline">AUTO SYNC</span>
+          </button>
+
+          <!-- Circular Transport Play/Pause Button -->
+          <button
+            type="button"
+            id="header-play-btn"
+            onclick="togglePlay()"
+            title="Play / Pause Live Show"
+            class="w-11 h-11 rounded-full bg-[#161619] hover:bg-[#1e1e23] border border-white/[0.065] flex items-center justify-center text-zinc-200 relative transition-all active:scale-95"
+          >
+            <span id="header-play-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </span>
+            <span id="header-live-dot" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#fb923c] ring-2 ring-[#161619]"></span>
+          </button>
+
+          <!-- Fullscreen Console Button -->
+          <button
+            type="button"
+            id="header-fullscreen-btn"
+            onclick="toggleBrowserFullscreen()"
+            title="Toggle Browser Fullscreen"
+            class="w-11 h-11 rounded-full bg-[#161619] hover:bg-[#1e1e23] border border-white/[0.065] flex items-center justify-center text-zinc-300 hover:text-white transition-all active:scale-95"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           VIEW 1: OVERVIEW (EXACT OBSIDIAN MATTE-BENTO LAYOUT)
+           ================================================================== -->
+      <section id="view-overview" class="flex-1 flex flex-col gap-4 animate-view-in">
+        <!-- TOP BENTO ROW: Show Output (8 cols) + Fixture Rig Matrix (4 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <!-- CARD 1: SHOW OUTPUT -->
+          <div class="xl:col-span-8 bento-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="text-sm font-medium text-zinc-400">Show Output</div>
+                <div class="mt-2 flex flex-wrap items-center gap-3">
+                  <span id="ov-main-metric" class="text-3xl sm:text-[38px] font-semibold tracking-tight text-white leading-none">
+                    — BPM
+                  </span>
+                  <span id="ov-delta-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">
+                    ● LIVE
+                  </span>
+                  <span id="ov-sub-metric" class="text-xs text-zinc-400">
+                    Waiting for engine feed…
+                  </span>
+                </div>
+              </div>
+
+              <!-- Pill Segmented Mode Switcher -->
+              <div class="flex items-center gap-2">
+                <div class="p-1 rounded-full bg-[#111114] border border-white/[0.06] flex items-center gap-0.5">
+                  <button type="button" data-ovmode="energy" onclick="setOverviewMode('energy')" class="ov-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#0b0b0d] shadow transition-all">Energy</button>
+                  <button type="button" data-ovmode="stage" onclick="setOverviewMode('stage')" class="ov-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-all">Stage</button>
+                  <button type="button" data-ovmode="spectrum" onclick="setOverviewMode('spectrum')" class="ov-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-all">Spectrum</button>
+                  <button type="button" data-ovmode="timeline" onclick="setOverviewMode('timeline')" class="ov-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-all">Timeline</button>
+                </div>
+                <button
+                  type="button"
+                  onclick="cyclePalette()"
+                  title="Cycle Color Palette"
+                  class="w-9 h-9 rounded-full bg-[#111114] hover:bg-[#1c1c21] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-Mode 1: Diagonal-Hatched Capsule Bar Chart -->
+            <div id="ov-panel-energy" class="mt-6 flex items-stretch gap-3 h-[242px] sm:h-[260px]">
+              <div class="hidden sm:flex flex-col justify-between pb-7 pt-1 text-[11px] font-mono text-zinc-500 text-right w-10 shrink-0 select-none">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+                <span>0</span>
+              </div>
+              <div id="energy-bars-grid" class="flex-1 grid grid-cols-11 gap-1.5 sm:gap-2.5 h-full"></div>
+            </div>
+
+            <!-- Sub-Mode 2: Embedded Live Three.js 3D Volumetric Stage Preview -->
+            <div id="ov-panel-stage" class="hidden mt-5 relative h-[245px] sm:h-[265px] rounded-[20px] overflow-hidden bg-[#050508] border border-white/[0.08]">
+              <div id="mini-stage-host" class="w-full h-full relative cursor-grab active:cursor-grabbing"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none z-10">
+                <span class="hud-glass px-2.5 py-1 rounded-full text-[11px] font-mono text-zinc-200 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                  THREE.JS 3D STAGE
+                </span>
+                <span id="mini-palette-badge" class="hud-glass px-2.5 py-1 rounded-full text-[11px] font-mono text-zinc-300">—</span>
+              </div>
+              <div class="absolute bottom-3 left-3 hidden sm:flex items-center gap-1.5 z-10 pointer-events-none">
+                <span class="hud-glass px-2.5 py-1 rounded-full text-[10px] font-mono text-zinc-400">Drag to Orbit · Scroll to Zoom</span>
+              </div>
+              <button
+                type="button"
+                onclick="switchView('visualiser')"
+                class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-white text-[#0b0b0d] text-xs font-semibold hover:bg-zinc-200 transition-colors shadow-lg z-10"
+              >
+                Full 3D Studio ↗
+              </button>
+            </div>
+
+            <!-- Sub-Mode 3: 5-Band Audio Spectrum -->
+            <div id="ov-panel-spectrum" class="hidden mt-6 h-[245px] sm:h-[265px] flex flex-col justify-end">
+              <div id="ov-spectrum-bars" class="grid grid-cols-5 gap-3 sm:gap-5 items-end h-[215px]"></div>
+            </div>
+
+            <!-- Sub-Mode 4: Interactive Show Timeline -->
+            <div id="ov-panel-timeline" class="hidden mt-6 h-[245px] sm:h-[265px] flex flex-col justify-between py-2">
+              <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                <span>Click waveform to scrub cue section</span>
+                <span id="ov-timeline-time" class="text-white">0:00 / 0:00</span>
+              </div>
+              <div id="ov-timeline-track" onclick="seekTimeline(event)" class="relative h-28 w-full rounded-2xl bg-[#0e0e12] border border-white/[0.08] overflow-hidden cursor-pointer select-none"></div>
+              <div id="ov-timeline-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-zinc-400"></div>
+            </div>
+          </div>
+
+          <!-- CARD 2: FIXTURE RIG MATRIX -->
+          <div class="xl:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <button
+                type="button"
+                onclick="cycleRigPreset(-1)"
+                title="Previous Rig"
+                class="w-8 h-8 rounded-full bg-[#111114] hover:bg-[#1e1e24] border border-white/[0.07] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div id="rig-matrix-title" class="text-sm font-medium text-zinc-100">Fixture Rig</div>
+              <button
+                type="button"
+                onclick="cycleRigPreset(1)"
+                title="Next Rig"
+                class="w-8 h-8 rounded-full bg-[#111114] hover:bg-[#1e1e24] border border-white/[0.07] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div id="rig-matrix-cols" class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-mono text-zinc-500">
+              <span>U1</span><span>U1</span><span>U1</span><span>U1</span><span>U2</span><span>U2</span><span>FX</span>
+            </div>
+
+            <div id="rig-matrix-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+            <div class="sub-card p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-300">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div>
+                  <div id="rig-total-ch" class="text-xl font-semibold tracking-tight text-white leading-tight">0 ch</div>
+                  <div class="text-[11px] text-zinc-500">Click tile to Identify</div>
+                </div>
+              </div>
+              <span id="rig-util-pct" class="text-xs font-mono font-semibold text-emerald-400">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM BENTO ROW: AI Director + DMX Load Donut + Fixtures Status -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- CARD 3: AI DIRECTOR -->
+          <div class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-[#6ca0ff]/15 text-[#7db0ff] flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/></svg>
+                </span>
+                <h2 class="text-base font-medium text-white">How can I help you?</h2>
+              </div>
+              <button
+                type="button"
+                onclick="switchView('dmx')"
+                title="Open AI Director Settings"
+                class="w-8 h-8 rounded-full bg-[#111114] hover:bg-[#1e1e24] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
+            </div>
+
+            <div>
+              <div class="text-xs font-medium text-zinc-300 mb-1.5">AI Director Summary</div>
+              <p id="ai-summary-text" class="text-xs leading-relaxed text-zinc-400">
+                Connecting to the LUMINOUS lighting director…
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="sub-card p-3.5">
+                <div class="text-[11px] text-zinc-500">Director Intensity</div>
+                <div class="mt-2 flex items-center gap-2">
+                  <span id="ai-intensity-num" class="text-xl font-semibold text-white">—</span>
+                  <span id="ai-intensity-tag" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-semibold">—</span>
+                </div>
+              </div>
+              <div class="sub-card p-3.5">
+                <div class="text-[11px] text-zinc-500">Patched Fixtures</div>
+                <div class="mt-2 flex items-center gap-2">
+                  <span id="ai-fixture-num" class="text-xl font-semibold text-white">0</span>
+                  <span id="ai-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold">Synced</span>
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="handleAiPrompt(event)" class="relative">
+              <input
+                id="ai-prompt-input"
+                type="text"
+                placeholder="Ask AI Director (e.g. cyber, aerial, blackout)..."
+                class="w-full h-11 pl-4 pr-11 rounded-full bg-[#111114] border border-white/[0.075] text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#6ca0ff]/60 transition-colors"
+              />
+              <button
+                type="submit"
+                title="Send Command"
+                class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white text-zinc-300 hover:text-black flex items-center justify-center transition-all"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- CARD 4: DMX LOAD DONUT ANALYTICS -->
+          <div class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-medium text-white">DMX Load</h2>
+              <select
+                id="donut-universe-select"
+                onchange="renderDonutChart()"
+                class="studio-select text-xs px-3 py-1.5 rounded-full bg-[#111114]"
+              >
+                <option value="all">All Universes</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 my-1">
+              <div class="relative w-[148px] h-[148px] shrink-0">
+                <svg id="dmx-donut-svg" viewBox="0 0 160 160" class="w-full h-full -rotate-90"></svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                  <span id="donut-center-val" class="text-xl font-semibold text-white leading-tight">0 ch</span>
+                  <span id="donut-center-lbl" class="text-[11px] text-zinc-500">Total</span>
+                </div>
+              </div>
+              <div id="donut-legend" class="flex-1 space-y-2 text-xs min-w-0"></div>
+            </div>
+
+            <div class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed pt-1">
+              <span class="w-4 h-4 rounded-full bg-white/[0.08] text-zinc-300 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">i</span>
+              <span id="donut-footnote">Reading patch footprint from active set…</span>
+            </div>
+          </div>
+
+          <!-- CARD 5: FIXTURES STATUS & PATCH HEALTH -->
+          <div class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-medium text-white">Fixtures</h2>
+              <button
+                type="button"
+                onclick="switchView('fixtures')"
+                title="Add / Edit Fixtures"
+                class="w-8 h-8 rounded-full bg-[#111114] hover:bg-white text-zinc-300 hover:text-black border border-white/[0.07] flex items-center justify-center transition-all"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+
+            <div class="sub-card px-3.5 py-3 flex items-center justify-between gap-3">
+              <span class="text-[11px] text-zinc-400 shrink-0">Patch Health</span>
+              <div id="patch-health-ticks" class="flex-1 flex items-center justify-between gap-[2px] h-4"></div>
+              <span id="patch-health-score" class="text-xs font-mono font-semibold text-white w-7 text-right">100</span>
+            </div>
+
+            <div id="ov-fixtures-list" class="divide-y divide-white/[0.05] text-xs"></div>
+
+            <div class="flex items-center justify-between">
+              <button
+                type="button"
+                onclick="switchView('fixtures')"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 hover:text-[#7db0ff] transition-colors w-fit"
+              >
+                <span>View all fixtures</span>
+                <span>↗</span>
+              </button>
+              <a href="/setup.html" class="text-[11px] text-zinc-500 hover:text-zinc-300 transition-colors">Classic Setup ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VIEW 2: FULL LIVE THREE.JS 3D VOLUMETRIC VISUALISER STUDIO
+           ================================================================== -->
+      <section id="view-visualiser" class="hidden flex-1 flex-col gap-4 animate-view-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          <!-- Main 3D Stage Viewport Card -->
+          <div class="lg:col-span-8 xl:col-span-9 bento-card p-3.5 sm:p-4 flex flex-col gap-3.5">
+            <div id="vis-stage-wrapper" class="relative w-full h-[380px] sm:h-[480px] lg:h-[calc(100vh-305px)] min-h-[400px] rounded-[20px] overflow-hidden bg-[#040407] border border-white/[0.08] shadow-[inset_0_0_80px_rgba(0,0,0,0.9)]">
+              <div id="full-stage-host" class="w-full h-full relative cursor-grab active:cursor-grabbing"></div>
+              <div id="vis-3d-labels" class="pointer-events-none absolute inset-0 overflow-hidden z-10"></div>
+
+              <!-- Top Left HUD -->
+              <div class="pointer-events-none absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2 z-20">
+                <span class="hud-glass px-3 py-1 rounded-full text-[11px] font-mono text-zinc-100 flex items-center gap-1.5">
+                  <span id="vis-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span id="vis-status-text">CONNECTING</span>
+                  <span class="text-white/25">·</span>
+                  <span id="vis-fixture-count">0 FIXTURES</span>
+                  <span class="text-white/25 hidden sm:inline">·</span>
+                  <span id="vis-fps-badge" class="text-[#7db0ff] hidden sm:inline">— FPS</span>
+                </span>
+                <span id="vis-identify-pill" class="hidden px-3 py-1 rounded-full bg-amber-400/20 backdrop-blur-md border border-amber-300/40 text-[11px] font-mono text-amber-200">
+                  IDENTIFYING
+                </span>
+              </div>
+
+              <!-- Top Right Floating Camera Presets + Expand Stage HUD -->
+              <div class="absolute top-3.5 right-3.5 flex flex-wrap items-center justify-end gap-1.5 z-20">
+                <div class="hud-glass p-1 rounded-full flex items-center gap-0.5">
+                  <button type="button" data-cam="foh" onclick="setCameraPreset('foh')" class="cam-preset-btn px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-white text-[#0b0b0d] transition-all">FOH</button>
+                  <button type="button" data-cam="crowd" onclick="setCameraPreset('crowd')" class="cam-preset-btn px-2.5 py-1 rounded-full text-[10px] font-mono text-zinc-400 hover:text-white transition-all">CROWD</button>
+                  <button type="button" data-cam="side" onclick="setCameraPreset('side')" class="cam-preset-btn px-2.5 py-1 rounded-full text-[10px] font-mono text-zinc-400 hover:text-white transition-all">SIDE</button>
+                  <button type="button" data-cam="aerial" onclick="setCameraPreset('aerial')" class="cam-preset-btn px-2.5 py-1 rounded-full text-[10px] font-mono text-zinc-400 hover:text-white transition-all">AERIAL</button>
+                </div>
+                <button
+                  type="button"
+                  id="vis-move-btn"
+                  onclick="toggleMoveMode()"
+                  title="Drag fixtures directly on the 3D stage to reposition them"
+                  class="hud-glass h-7 px-2.5 rounded-full text-[10px] font-mono text-zinc-300 hover:text-white transition-colors"
+                >
+                  MOVE: OFF
+                </button>
+                <button
+                  type="button"
+                  id="vis-autosync-btn"
+                  onclick="triggerAutoSync()"
+                  title="Reset manual overrides and lock all lights to live music"
+                  class="hud-glass h-7 px-2.5 rounded-full text-[10px] font-mono text-emerald-300 hover:text-white transition-colors"
+                >
+                  SYNC
+                </button>
+                <button
+                  type="button"
+                  id="vis-orbit-btn"
+                  onclick="toggleAutoOrbit()"
+                  title="Toggle Cinematic Auto-Orbit"
+                  class="hud-glass h-7 px-2.5 rounded-full text-[10px] font-mono text-[#7db0ff] hover:text-white transition-colors"
+                >
+                  ORBIT: ON
+                </button>
+                <button
+                  type="button"
+                  id="vis-expand-btn"
+                  onclick="toggleStageFullscreen()"
+                  title="Expand 3D Stage Fullscreen"
+                  class="hud-glass h-7 w-7 rounded-full flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+              </div>
+
+              <!-- Bottom Left Camera Hint -->
+              <div class="pointer-events-none absolute bottom-3 left-3.5 z-20 hidden sm:flex items-center gap-2">
+                <span class="hud-glass px-2.5 py-1 rounded-full text-[10px] font-mono text-zinc-400">
+                  Drag to Orbit · Scroll to Zoom · Click Fixture to Identify
+                </span>
+              </div>
+
+              <!-- Blackout Overlay Banner -->
+              <div id="vis-blackout-overlay" class="hidden pointer-events-none absolute inset-0 z-20 bg-black/55 backdrop-blur-[2px] flex items-center justify-center">
+                <div class="px-5 py-2.5 rounded-full bg-rose-500/20 border border-rose-400/50 font-mono text-xs font-semibold tracking-widest text-rose-200 shadow-2xl">
+                  BLACKOUT ACTIVE — ALL DMX CHANNELS ZEROED
+                </div>
+              </div>
+
+              <!-- Floating Fixture Adjuster / Inspector HUD -->
+              <div id="vis-inspector" class="hidden absolute bottom-3 right-3.5 z-30 w-64 rounded-2xl bg-[#121217]/92 backdrop-blur-xl border border-white/[0.12] shadow-2xl p-3.5 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <div class="min-w-0">
+                    <div id="insp-title" class="font-mono font-semibold text-white truncate">fixture</div>
+                    <div id="insp-sub" class="text-[10px] text-zinc-400 truncate">U1:1 · hang</div>
+                  </div>
+                  <button type="button" onclick="closeInspector()" class="w-6 h-6 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-zinc-300 flex items-center justify-center text-sm leading-none">&times;</button>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-mono text-zinc-400"><span>DIMMER</span><span id="insp-dim-val" class="text-white">100%</span></div>
+                  <input id="insp-dim" type="range" min="0" max="100" value="100" oninput="onInspectorChange('dim', this.value)" class="studio-range" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-mono text-zinc-400"><span>PAN</span><span id="insp-pan-val" class="text-white">50%</span></div>
+                  <input id="insp-pan" type="range" min="0" max="100" value="50" oninput="onInspectorChange('pan', this.value)" class="studio-range" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-mono text-zinc-400"><span>TILT</span><span id="insp-tilt-val" class="text-white">50%</span></div>
+                  <input id="insp-tilt" type="range" min="0" max="100" value="50" oninput="onInspectorChange('tilt', this.value)" class="studio-range" />
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <label class="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+                    COLOR
+                    <input id="insp-color" type="color" value="#6ca0ff" oninput="onInspectorColor(this.value)" class="w-7 h-5 rounded bg-transparent border border-white/15 cursor-pointer" />
+                  </label>
+                  <button type="button" onclick="toggleInspectorMount()" id="insp-mount-btn" class="px-2.5 py-1 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-[10px] font-mono text-zinc-200">hang</button>
+                </div>
+                <div class="flex items-center gap-1.5 pt-1">
+                  <button type="button" onclick="resetSelectedFixture()" class="flex-1 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[10px] font-mono text-emerald-300">Auto Sync</button>
+                  <button type="button" onclick="saveRig()" class="flex-1 py-1.5 rounded-full bg-[#6ca0ff] hover:bg-[#82b1ff] text-[10px] font-mono font-semibold text-[#09090b]">Save</button>
+                </div>
+              </div>
+
+              <!-- Hover 3D Raycast Telemetry Tooltip -->
+              <div id="vis-hover-tooltip" class="hidden pointer-events-none absolute z-30 px-3 py-2 rounded-xl bg-[#121217]/95 backdrop-blur-xl border border-[#6ca0ff]/45 shadow-2xl text-xs min-w-[185px]"></div>
+            </div>
+
+            <!-- Palette & Stage Controls Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+              <div id="vis-palette-buttons" class="flex flex-wrap items-center gap-1.5"></div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 w-28">
+                  <span class="text-[11px] font-mono text-zinc-500">HAZE</span>
+                  <input type="range" min="15" max="100" value="85" oninput="setHaze(this.value)" class="studio-range" aria-label="Stage haze density" />
+                </div>
+                <div class="flex items-center gap-2 w-28">
+                  <span class="text-[11px] font-mono text-zinc-500">BEAM</span>
+                  <input type="range" min="30" max="140" value="100" oninput="setBeamGain(this.value)" class="studio-range" aria-label="Volumetric beam gain" />
+                </div>
+                <button
+                  type="button"
+                  id="vis-labels-btn"
+                  onclick="toggleStageLabels()"
+                  class="px-3 py-1.5 rounded-full bg-[#1a1a1f] border border-white/[0.08] text-xs font-mono text-zinc-300 hover:text-white transition-colors"
+                >
+                  IDs: OFF
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleBlackout()"
+                  id="vis-blackout-btn"
+                  class="px-3.5 py-1.5 rounded-full bg-[#1a1a1f] border border-white/[0.08] text-xs font-mono text-zinc-200 hover:border-rose-500/50 transition-colors"
+                >
+                  BLACKOUT
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Director Decision + Live Spectrum -->
+          <div class="lg:col-span-4 xl:col-span-3 flex flex-col gap-4">
+            <div class="bento-card p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Director Decision</span>
+                <span id="vis-section-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-zinc-500/20 text-zinc-300 border border-zinc-500/35">
+                  ● waiting
+                </span>
+              </div>
+              <div id="vis-director-rows" class="divide-y divide-white/[0.05] text-xs"></div>
+              <button
+                type="button"
+                onclick="toggleModelPrompt()"
+                class="mt-1 w-full px-3 py-2 rounded-xl bg-[#111114] hover:bg-[#19191f] border border-white/[0.07] text-[11px] font-mono text-zinc-300 flex items-center justify-between transition-colors"
+              >
+                <span>What the model was told</span>
+                <span id="prompt-chevron">▸</span>
+              </button>
+              <pre id="vis-model-json" class="hidden p-3 rounded-xl bg-[#0a0a0d] border border-white/[0.07] text-[10px] font-mono text-[#8eb9ff] overflow-x-auto leading-relaxed max-h-56"></pre>
+            </div>
+
+            <div class="bento-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Spectrum</span>
+                <span class="text-[10px] font-mono text-zinc-500">5-BAND RMS</span>
+              </div>
+              <div id="vis-spectrum-bars" class="grid grid-cols-5 gap-2.5 items-end h-24"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Show Timeline Card -->
+        <div class="bento-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-zinc-300">Show Timeline</span>
+              <span class="text-[11px] text-zinc-500">Click anywhere on waveform to jump sections</span>
+            </div>
+            <span id="vis-timeline-time" class="text-xs font-mono text-zinc-200 tabular-nums">0:00 / 0:00</span>
+          </div>
+          <div id="vis-timeline-track" onclick="seekTimeline(event)" class="relative h-20 w-full rounded-2xl bg-[#0d0d11] border border-white/[0.08] overflow-hidden cursor-pointer select-none"></div>
+          <div id="vis-timeline-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-[11px] font-mono text-zinc-400"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VIEW 3: FIXTURE SETUP & PATCH CONSOLE
+           ================================================================== -->
+      <section id="view-fixtures" class="hidden flex-1 flex-col gap-4 pb-20 animate-view-in">
+        <div class="bento-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-medium text-white">Set &amp; Rig Configuration</h2>
+              <p class="text-xs text-zinc-500 mt-0.5">Manage real fixture sets, venue trusses, and auto-addressing</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openSetModal('copy-set')" class="px-3.5 py-2 rounded-full bg-[#111114] hover:bg-[#1e1e24] border border-white/[0.08] text-xs text-zinc-200 transition-colors">Copy as new set...</button>
+              <button type="button" onclick="openSetModal('new-set')" class="px-3.5 py-2 rounded-full bg-[#111114] hover:bg-[#1e1e24] border border-white/[0.08] text-xs text-zinc-200 transition-colors">New empty set...</button>
+              <button type="button" onclick="autoAddressAndLayout()" class="px-4 py-2 rounded-full bg-[#6ca0ff] hover:bg-[#82b1ff] text-[#09090b] text-xs font-semibold transition-colors">Auto-mount &amp; address</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-mono uppercase text-zinc-500">Active Set</label>
+              <select id="set-select" onchange="switchActiveSet(this.value)" class="studio-select w-full h-10 px-3 text-sm"></select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-mono uppercase text-zinc-500">Venue Rig</label>
+              <select id="rig-select" onchange="selectRigById(this.value)" class="studio-select w-full h-10 px-3 text-sm"></select>
+            </div>
+          </div>
+
+          <div class="sub-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-zinc-300">Quick Tools:</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="autoMountCurrent()" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-zinc-200 transition-colors">Auto-mount onto rig</button>
+              <button type="button" onclick="autoAddressAndLayout()" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-zinc-200 transition-colors">Repack DMX addresses</button>
+              <a href="/api/hangsheet" target="_blank" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-zinc-200 transition-colors">Hang sheet ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spatial Plot + DMX Universe Occupancy -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 bento-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Live Spatial Rig Plot</span>
+              <span class="text-[11px] text-zinc-500">Click node to Identify · Left → Right</span>
+            </div>
+            <div id="spatial-rig-plot" class="relative h-24 rounded-2xl bg-[#101014] border border-white/[0.06] overflow-hidden"></div>
+          </div>
+
+          <div class="lg:col-span-5 bento-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">DMX-512 Universes</span>
+              <span id="dmx-collision-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400">Patch Clean</span>
+            </div>
+            <div id="universe-bars" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Fixtures Patch Table Card -->
+        <div class="bento-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-medium text-white">Fixtures Patch Table</h2>
+              <p class="text-xs text-zinc-500 mt-0.5">Edit IDs, modes, addresses, mount positions, or trigger 2s Identify flashes</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="setup-search"
+                type="text"
+                placeholder="Filter fixtures..."
+                oninput="renderFixturesTable()"
+                class="h-9 px-3.5 rounded-full bg-[#111114] border border-white/[0.08] text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#6ca0ff]"
+              />
+              <select id="setup-univ-filter" onchange="renderFixturesTable()" class="studio-select h-9 px-3 rounded-full text-xs">
+                <option value="all">All Universes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-left border-collapse min-w-[880px]">
+              <thead>
+                <tr class="border-b border-white/[0.07] text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                  <th class="py-2.5 px-2 w-[108px]">ID</th>
+                  <th class="py-2.5 px-2">Model</th>
+                  <th class="py-2.5 px-2 w-[165px]">Mode</th>
+                  <th class="py-2.5 px-2 w-[66px]">Univ</th>
+                  <th class="py-2.5 px-2 w-[78px]">Addr</th>
+                  <th class="py-2.5 px-2 w-[82px]">Channels</th>
+                  <th class="py-2.5 px-2 w-[106px]">Mount</th>
+                  <th class="py-2.5 px-2 w-[165px]">Position (L → R)</th>
+                  <th class="py-2.5 px-2 text-right w-[145px]">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fixtures-table-body" class="divide-y divide-white/[0.05] text-xs"></tbody>
+            </table>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/[0.07] flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-2.5">
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">Add model</label>
+                <select id="add-fixture-model" class="studio-select h-10 px-3 text-xs min-w-[230px] max-w-[360px]"></select>
+              </div>
+              <div class="space-y-1 w-20">
+                <label class="text-[11px] font-mono text-zinc-500">Qty</label>
+                <input id="add-fixture-qty" type="number" min="1" max="24" value="1" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-xs text-white focus:outline-none focus:border-[#6ca0ff]" />
+              </div>
+              <button type="button" onclick="addNewFixtures()" class="h-10 px-5 rounded-full bg-white hover:bg-zinc-200 text-[#0b0b0d] text-xs font-semibold transition-colors">
+                + Add Fixture
+              </button>
+            </div>
+
+            <button type="button" onclick="saveRig()" class="h-10 px-4 rounded-full bg-[#6ca0ff] hover:bg-[#82b1ff] text-[#09090b] text-xs font-semibold transition-colors">
+              Save rig
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VIEW 4: DMX OUTPUT & AI DIRECTOR CONFIGURATION
+           ================================================================== -->
+      <section id="view-dmx" class="hidden flex-1 flex-col gap-4 animate-view-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 bento-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-medium text-white">Decision Model (AI Director)</h2>
+                <p class="text-xs text-zinc-500 mt-0.5">Hot-swaps and saves directly to your active set</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-mono">HOT-SWAP</span>
+            </div>
+            <div id="director-cards" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-6 bento-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-medium text-white">DMX Output</h2>
+                <p class="text-xs text-zinc-500 mt-0.5">Art-Net network node, sACN (E1.31), or USB-DMX interface</p>
+              </div>
+              <div class="p-1 rounded-full bg-[#111114] border border-white/[0.06] flex gap-1">
+                <button type="button" data-proto="artnet" onclick="setDmxProtocol('artnet')" class="proto-btn px-3 py-1 rounded-full text-xs bg-white text-black font-medium">Art-Net</button>
+                <button type="button" data-proto="sacn" onclick="setDmxProtocol('sacn')" class="proto-btn px-3 py-1 rounded-full text-xs text-zinc-400 hover:text-white">sACN</button>
+                <button type="button" data-proto="usb" onclick="setDmxProtocol('usb')" class="proto-btn px-3 py-1 rounded-full text-xs text-zinc-400 hover:text-white">USB</button>
+              </div>
+            </div>
+
+            <div id="dmx-net-fields" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="col-span-2 sm:col-span-1 space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">IP address</label>
+                <input id="dmx-ip-input" type="text" value="127.0.0.1" oninput="updateDmxMeta(); markDirty();" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-xs text-white focus:outline-none focus:border-[#6ca0ff]" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">Port</label>
+                <input id="dmx-port-input" type="number" value="6454" oninput="markDirty()" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-xs text-white focus:outline-none focus:border-[#6ca0ff]" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">Frames/s</label>
+                <input id="dmx-fps-input" type="number" value="40" oninput="markDirty()" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-xs text-white focus:outline-none focus:border-[#6ca0ff]" />
+              </div>
+            </div>
+
+            <div id="dmx-usb-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">USB Interface</label>
+                <select id="dmx-usb-select" onchange="markDirty()" class="studio-select w-full h-10 px-3 text-xs">
+                  <option value="">first one found</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-mono text-zinc-500">Universe</label>
+                <input id="dmx-usb-univ" type="number" value="1" min="1" max="16" oninput="markDirty()" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-xs text-white" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="scanDmxNodes()" class="px-4 py-2 rounded-full bg-white text-[#0b0b0d] hover:bg-zinc-200 text-xs font-semibold transition-colors">
+                Find node on the network
+              </button>
+              <span id="dmx-current-desc" class="text-[11px] text-zinc-500">Universe 1 = node's first port</span>
+            </div>
+
+            <div id="discovered-nodes-list" class="hidden flex flex-wrap gap-2 pt-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VIEW 5: STAGE DIMENSIONS & PHOTOSENSITIVE SAFETY
+           ================================================================== -->
+      <section id="view-safety" class="hidden flex-1 flex-col gap-4 animate-view-in">
+        <div class="bento-card p-5 sm:p-6 space-y-6">
+          <div>
+            <h2 class="text-base font-medium text-white">Stage Geometry &amp; Safety Guardrails</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Physical room scale, master brightness ceiling, and strobe safety controls</p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-zinc-500">Stage width (m)</label>
+              <input id="stage-w-input" type="number" step="0.5" value="12" oninput="state.stageWidth = Number(this.value) || 12; markDirty();" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-sm text-white" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-zinc-500">Ceiling (m)</label>
+              <input id="stage-c-input" type="number" step="0.5" value="8" oninput="state.ceiling = Number(this.value) || 8; markDirty();" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-sm text-white" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-zinc-500">Room depth (m)</label>
+              <input id="stage-d-input" type="number" step="0.5" value="20" oninput="state.roomDepth = Number(this.value) || 20; markDirty();" class="w-full h-10 px-3 rounded-xl bg-[#111114] border border-white/[0.09] font-mono text-sm text-white" />
+            </div>
+            <div class="sub-card h-10 px-3.5 flex items-center justify-between">
+              <span class="text-xs text-zinc-300">Outdoor</span>
+              <input id="stage-outdoor-input" type="checkbox" onchange="toggleOutdoor(this.checked)" class="accent-[#6ca0ff] w-4 h-4 cursor-pointer" />
+            </div>
+            <div class="col-span-2 lg:col-span-1 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-mono">
+                <span class="text-zinc-400">Master</span>
+                <span id="master-bright-label" class="text-[#7db0ff]">100%</span>
+              </div>
+              <input id="master-bright-slider" type="range" min="0" max="100" value="100" oninput="setMasterBrightness(this.value)" class="studio-range" />
+            </div>
+          </div>
+
+          <div class="sub-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-medium text-white">Global Brightness Limiter</div>
+              <div class="text-xs text-zinc-500 mt-0.5">Caps live DMX intensity across all running engines immediately</div>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-64">
+              <input id="limiter-slider" type="range" min="5" max="100" value="100" oninput="setBrightnessLimiter(this.value)" class="studio-range" />
+              <span id="limiter-label" class="text-xs font-mono text-white w-14 text-right">100%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="sub-card p-4 flex items-start justify-between gap-4 cursor-pointer hover:border-white/[0.12] transition-colors">
+              <div>
+                <div class="text-sm font-medium text-white">Limit flashes to 4 Hz</div>
+                <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
+                  Caps rapid 1/16 and 1/32 strobe notes on fixture strobe channels to a maximum of 4 flashes per second.
+                </p>
+              </div>
+              <input id="safety-4hz" type="checkbox" onchange="toggle4Hz(this.checked)" class="accent-[#6ca0ff] w-4 h-4 mt-1 shrink-0 cursor-pointer" />
+            </label>
+
+            <label class="sub-card p-4 flex items-start justify-between gap-4 cursor-pointer hover:border-white/[0.12] transition-colors">
+              <div>
+                <div class="text-sm font-medium text-white">Strobe-free mode</div>
+                <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
+                  No flashing at all: strobe channels remain dark and snare rolls build smoothly in steady stepped fades.
+                </p>
+              </div>
+              <input id="safety-strobe-free" type="checkbox" onchange="toggleStrobeFree(this.checked)" class="accent-rose-500 w-4 h-4 mt-1 shrink-0 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FLOATING SAVE BAR -->
+    <div id="floating-save-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 w-full max-w-md">
+      <div class="rounded-full bg-[#18181d]/95 backdrop-blur-xl border border-white/[0.14] shadow-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs text-zinc-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400 live-dot"></span>
+          <span>Unsaved rig edits</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="discardChanges()" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-zinc-300 transition-colors">Discard</button>
+          <button type="button" onclick="saveRig()" class="px-4 py-1.5 rounded-full bg-white hover:bg-zinc-200 text-[#0b0b0d] text-xs font-semibold transition-colors">Save rig</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM INLINE MODAL DIALOG -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-[22px] bg-[#16161b] border border-white/[0.1] shadow-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-title" class="text-sm font-semibold text-white">New Fixture Set</h3>
+          <button type="button" onclick="closeModal()" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <div id="modal-body" class="space-y-2"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-zinc-300">Cancel</button>
+          <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-full bg-white text-[#0b0b0d] text-xs font-semibold hover:bg-zinc-200">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL-WINDOW MUSIC DRAG & DROP OVERLAY -->
+    <div id="music-drop-overlay" class="hidden fixed inset-0 z-[70] bg-[#09090b]/85 backdrop-blur-md flex items-center justify-center p-6 pointer-events-none">
+      <div class="rounded-[28px] border-2 border-dashed border-[#6ca0ff] bg-[#131318]/95 px-10 py-12 text-center shadow-2xl max-w-md">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#6ca0ff]/15 text-[#7db0ff] flex items-center justify-center mb-4">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="text-lg font-semibold text-white">Drop your music track</div>
+        <div class="text-xs text-zinc-400 mt-1.5">Supports MP3, WAV, FLAC, OGG, M4A · Auto-analyses &amp; syncs lights live</div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-box" class="pointer-events-none fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
+  </div>
+
+  <script src="/js/console.js"></script>
+</body>
+</html>

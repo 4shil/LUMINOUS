@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #09090b;
+  color: #f4f4f5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural subtle crosshatch background */
+.studio-backdrop {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(108, 160, 255, 0.065), transparent 38%),
+    radial-gradient(circle at 86% 92%, rgba(251, 146, 60, 0.045), transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Full-Screen Edge-to-Edge Studio Console Shell */
+.console-shell {
+  background: rgba(11, 11, 13, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Obsidian Matte Bento Cards */
+.bento-card {
+  background: linear-gradient(180deg, rgba(23, 23, 27, 0.96) 0%, rgba(18, 18, 21, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 18px 42px -20px rgba(0, 0, 0, 0.78);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Inner Recessed Sub-Cards */
+.sub-card {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 18px;
+}
+
+/* Glassmorphic 3D Viewport HUD Pills */
+.hud-glass {
+  background: rgba(12, 12, 16, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
+}
+
+/* Immersive Stage Fullscreen Mode */
+.stage-expanded {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 60 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+/* Signature Diagonal Hatched Texture for Bars & Rig Tiles */
+.bg-hatch {
+  background-color: #19191d;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.055) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+/* Signature Cobalt-Blue Active Bar & Tile */
+.active-blue-bar {
+  background: linear-gradient(180deg, #80b3ff 0%, #5c96ff 55%, #4782f5 100%);
+  box-shadow:
+    0 10px 30px -4px rgba(92, 150, 255, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.bar-capsule {
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, filter 0.25s ease;
+}
+
+.bar-capsule:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+/* Left Vertical Rail Active Squircle */
+.rail-btn-active {
+  background: #ffffff;
+  color: #0b0b0d;
+  box-shadow: 0 8px 24px -4px rgba(255, 255, 255, 0.28);
+}
+
+/* Smooth View Entrance Animation */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: viewFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.live-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+/* Custom Sleek Range Sliders */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #5c96ff;
+  box-shadow: 0 0 10px rgba(92, 150, 255, 0.6);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #5c96ff;
+  box-shadow: 0 0 10px rgba(92, 150, 255, 0.6);
+}
+
+/* Custom Dark Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+select.studio-select {
+  background-color: #111114;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  outline: none;
+}
+
+select.studio-select:focus {
+  border-color: rgba(108, 160, 255, 0.65);
+}
