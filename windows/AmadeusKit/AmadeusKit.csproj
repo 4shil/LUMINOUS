@@ -1,0 +1,23 @@
+<!-- The port of mac/Sources/AmadeusKit: protocol, live feed, engine supervisor, setup API, sets, palettes.
+     No WinUI; Windows APIs only behind OperatingSystem.IsWindows(), so it builds and tests on a Mac. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AmadeusKit</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Amadeus Link's readers: djay's and Mixxx's libraries, read only (DJ/) -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the words in other languages (Strings.cs): {"English": "translation"}, one file per language -->
+    <EmbeddedResource Include="Strings\*.json" LogicalName="AmadeusKit.Strings.%(Filename).json" />
+    <!-- What's New (WhatsNew.cs): the release's own notes, prepared by tools/release_notes.py before a release build -->
+    <EmbeddedResource Include="..\..\release-notes\whats-new.md" LogicalName="AmadeusKit.whats-new.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AmadeusKit.Tests" />
+  </ItemGroup>
+</Project>
