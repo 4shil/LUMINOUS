@@ -1,0 +1,450 @@
+{
+  "manufacturer": "beamZ",
+  "model": "Fuze75B Beam",
+  "kind": "moving_head",
+  "source": "beamZ Fuze75 Beam quick start guide 150.384 V5, DMX channel table",
+  "physical": {
+    "lumens": 1500,
+    "_lumens_note": "estimated: 75 W LED at ~20 lm/W",
+    "size_mm": [
+      250,
+      350,
+      150
+    ],
+    "pan_deg": 540,
+    "tilt_deg": 225,
+    "beam_deg": 2,
+    "light": "75 W white LED + colour wheel"
+  },
+  "motion": {
+    "_note": "Measured with `amadeus motion` (per axis). Used to size per-beat moves and to predict where the head is; DMX gets the target slightly ahead and the fixture moves at its own speed.",
+    "estimated": false,
+    "pan_speed_dps": 700,
+    "tilt_speed_dps": 700,
+    "accel_dps2": 450,
+    "_measured_tilt": "reversing on every beat at 125 BPM it covers about half of a 60° swing, and doesn't finish 37° either; a 90° move every two beats it does in full (tools/twin.py, 2026-10-30). At 600 °/s² the engine plans two-beat tilt moves of ~90° at 125 BPM; at 1300 it planned one-beat 61° moves that landed late",
+    "_measured_pan": "90° swing on the beat covers ~25° at 128 BPM, ~75° at 90 BPM, all of it at 60 BPM (tools/twin.py, 2026-10-16)",
+    "tilt_accel_dps2": 600,
+    "pan_accel_dps2": 450,
+    "_twin": "speed and acceleration from the calibrated twin (tools/twin.py)"
+  },
+  "color_wheel": {
+    "_note": "Slot colours as seen on the real fixture (amadeus colors).",
+    "verified": true,
+    "slots": [
+      {
+        "name": "open",
+        "from": 0,
+        "to": 9,
+        "rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "seen": "white"
+      },
+      {
+        "name": "colour 1",
+        "from": 10,
+        "to": 19,
+        "rgb": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "seen": "red"
+      },
+      {
+        "name": "colour 2",
+        "from": 20,
+        "to": 29,
+        "rgb": [
+          0.0,
+          0.2,
+          1.0
+        ],
+        "seen": "blue"
+      },
+      {
+        "name": "colour 3",
+        "from": 30,
+        "to": 39,
+        "rgb": [
+          0.0,
+          0.2,
+          1.0
+        ],
+        "seen": "blue"
+      },
+      {
+        "name": "colour 4",
+        "from": 40,
+        "to": 49,
+        "rgb": [
+          1.0,
+          0.9,
+          0.0
+        ],
+        "seen": "yellow"
+      },
+      {
+        "name": "colour 5",
+        "from": 50,
+        "to": 59,
+        "rgb": [
+          0.5,
+          0.0,
+          1.0
+        ],
+        "seen": "purple"
+      },
+      {
+        "name": "colour 6",
+        "from": 60,
+        "to": 69,
+        "rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "seen": "white"
+      },
+      {
+        "name": "colour 7",
+        "from": 70,
+        "to": 79,
+        "rgb": [
+          0.0,
+          0.2,
+          1.0
+        ],
+        "seen": "blue"
+      },
+      {
+        "name": "colour 8",
+        "from": 80,
+        "to": 89,
+        "rgb": [
+          1.0,
+          0.45,
+          0.0
+        ],
+        "seen": "orange"
+      },
+      {
+        "name": "colour 9",
+        "from": 90,
+        "to": 99,
+        "rgb": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "seen": "green"
+      },
+      {
+        "name": "colour 10",
+        "from": 100,
+        "to": 109,
+        "rgb": [
+          0.5,
+          0.0,
+          1.0
+        ],
+        "seen": "purple"
+      },
+      {
+        "name": "colour 11",
+        "from": 110,
+        "to": 119,
+        "rgb": [
+          1.0,
+          0.9,
+          0.0
+        ],
+        "seen": "yellow"
+      },
+      {
+        "name": "colour 12",
+        "from": 120,
+        "to": 127,
+        "rgb": [
+          0.0,
+          0.2,
+          1.0
+        ],
+        "seen": "blue"
+      }
+    ]
+  },
+  "modes": {
+    "12ch": [
+      {
+        "attr": "pan"
+      },
+      {
+        "attr": "pan_fine"
+      },
+      {
+        "attr": "tilt"
+      },
+      {
+        "attr": "tilt_fine"
+      },
+      {
+        "attr": "color_wheel"
+      },
+      {
+        "attr": "gobo",
+        "default": 0,
+        "_note": "000-004 open"
+      },
+      {
+        "attr": "shutter",
+        "default": 40,
+        "_note": "032-063 open; 064-095 strobe, slow to fast",
+        "strobe_range": [
+          64,
+          95
+        ]
+      },
+      {
+        "attr": "dimmer"
+      },
+      {
+        "attr": "prism",
+        "default": 64,
+        "_note": "006-127 prism off"
+      },
+      {
+        "attr": "frost",
+        "default": 0,
+        "_note": "000-199 frost out"
+      },
+      {
+        "attr": "pan_tilt_speed",
+        "default": 0,
+        "_note": "0 = fastest"
+      },
+      {
+        "attr": "special",
+        "default": 0,
+        "_note": "000-079 no function; 080+ resets/programs"
+      }
+    ],
+    "10ch": [
+      {
+        "attr": "pan"
+      },
+      {
+        "attr": "tilt"
+      },
+      {
+        "attr": "color_wheel"
+      },
+      {
+        "attr": "gobo",
+        "default": 0
+      },
+      {
+        "attr": "shutter",
+        "default": 40,
+        "strobe_range": [
+          64,
+          95
+        ]
+      },
+      {
+        "attr": "dimmer"
+      },
+      {
+        "attr": "prism",
+        "default": 64
+      },
+      {
+        "attr": "frost",
+        "default": 0
+      },
+      {
+        "attr": "pan_tilt_speed",
+        "default": 0
+      },
+      {
+        "attr": "special",
+        "default": 0
+      }
+    ]
+  },
+  "beam_fx": {
+    "_note": "DMX values per beam effect (from the manual's channel table). Lists are per gobo; {range: [slow, fast], reverse: [slow, fast]} is a rotation whose speed follows the energy.",
+    "open": {},
+    "gobo": {
+      "gobo": [
+        7,
+        12,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47,
+        52,
+        57,
+        62,
+        67,
+        72,
+        77,
+        82,
+        87
+      ]
+    },
+    "gobo_shake": {
+      "gobo": [
+        95,
+        103,
+        111,
+        119,
+        127,
+        135,
+        143,
+        151,
+        159,
+        167,
+        175,
+        183,
+        191,
+        199,
+        207,
+        215,
+        223
+      ]
+    },
+    "gobo_spin": {
+      "gobo": {
+        "range": [
+          226,
+          255
+        ]
+      }
+    },
+    "prism": {
+      "prism": 2
+    },
+    "prism_spin": {
+      "prism": {
+        "range": [
+          194,
+          255
+        ],
+        "reverse": [
+          189,
+          128
+        ]
+      }
+    },
+    "frost": {
+      "frost": 230
+    },
+    "gobo_rotate": {
+      "gobo": [
+        7,
+        12,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47,
+        52,
+        57,
+        62,
+        67,
+        72,
+        77,
+        82,
+        87
+      ],
+      "prism": {
+        "range": [
+          194,
+          255
+        ],
+        "reverse": [
+          189,
+          128
+        ]
+      }
+    }
+  },
+  "gobo_names": [
+    "raster",
+    "triangles",
+    "snowflake",
+    "circles",
+    "halfcircle",
+    "triangles2",
+    "circledots",
+    "trianglessmall",
+    "focuscircles",
+    "dots",
+    "curves",
+    "flakes",
+    "dotssmall",
+    "curves2",
+    "same",
+    "focus",
+    "circleoutfocus"
+  ],
+  "gobo_groups": {
+    "_note": "Gobo numbers (1-based) per style, from the gobo_names the user gave by projecting them.",
+    "dots": [
+      1,
+      3,
+      7,
+      10,
+      12,
+      13
+    ],
+    "shapes": [
+      2,
+      5,
+      6,
+      8
+    ],
+    "rings": [
+      4,
+      9,
+      16,
+      17
+    ],
+    "curves": [
+      11,
+      14,
+      15
+    ]
+  },
+  "twin": {
+    "_note": "How the real fixture moves, calibrated with tools/twin.py: what a full DMX sweep turns, top speed, acceleration, braking, the delay from DMX to motion. `motion` is the engine's model of it.",
+    "calibrated": true,
+    "pan": {
+      "range_deg": 540.0,
+      "vmax_dps": 700.0,
+      "accel_dps2": 450.0,
+      "decel_dps2": 450.0,
+      "latency_ms": 120.0,
+      "smooth_ms": 0.0,
+      "slowest": 0.05
+    },
+    "tilt": {
+      "range_deg": 225.0,
+      "vmax_dps": 700.0,
+      "accel_dps2": 600.0,
+      "decel_dps2": 600.0,
+      "latency_ms": 120.0,
+      "smooth_ms": 0.0,
+      "slowest": 0.05
+    }
+  }
+}

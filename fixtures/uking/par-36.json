@@ -1,0 +1,54 @@
+{
+  "kind": "par",
+  "manufacturer": "UKing",
+  "model": "Par 36",
+  "modes": {
+    "7ch": [
+      {
+        "attr": "dimmer"
+      },
+      {
+        "attr": "red"
+      },
+      {
+        "attr": "green"
+      },
+      {
+        "attr": "blue"
+      },
+      {
+        "attr": "shutter",
+        "default": 3,
+        "strobe_range": [
+          8,
+          255
+        ]
+      },
+      {
+        "attr": "mode",
+        "default": 0
+      },
+      {
+        "attr": "color_selection",
+        "default": 0
+      }
+    ]
+  },
+  "physical": {
+    "_lumens_note": "estimated from the power (20 lm/W)",
+    "beam_deg": 25.0,
+    "lumens": 720,
+    "size_mm": [
+      170,
+      130,
+      70
+    ],
+    "watts": 36
+  },
+  "qlc": {
+    "converter": 15,
+    "key": "UKing/UKing-Par-36.qxf",
+    "type": "Color Changer"
+  },
+  "source": "QLC+ fixture library (UKing/UKing-Par-36.qxf), converted automatically: check it once with `amadeus test`"
+}

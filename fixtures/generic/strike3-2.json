@@ -1,0 +1,118 @@
+{
+  "manufacturer": "Generic",
+  "model": "strike3_2",
+  "kind": "par",
+  "source": "Made from the template 'LED par, 8 channels (RGBW)': check it channel by channel on the fixture (Set page, Check Channels)",
+  "physical": {
+    "beam_deg": 25.0
+  },
+  "modes": {
+    "8ch": [
+      {
+        "attr": "dimmer"
+      },
+      {
+        "attr": "red"
+      },
+      {
+        "attr": "green"
+      },
+      {
+        "attr": "blue"
+      },
+      {
+        "attr": "white"
+      },
+      {
+        "attr": "strobe",
+        "default": 0,
+        "strobe_range": [
+          10,
+          255
+        ]
+      },
+      {
+        "attr": "auto",
+        "default": 0
+      },
+      {
+        "attr": "program_speed",
+        "default": 0
+      }
+    ]
+  },
+  "made": {
+    "template": "par-rgbw-8",
+    "type": "par",
+    "checked": false,
+    "channels": {
+      "8ch": [
+        {
+          "name": "Dimmer",
+          "ranges": []
+        },
+        {
+          "name": "Red",
+          "ranges": []
+        },
+        {
+          "name": "Green",
+          "ranges": []
+        },
+        {
+          "name": "Blue",
+          "ranges": []
+        },
+        {
+          "name": "White",
+          "ranges": []
+        },
+        {
+          "name": "Strobe",
+          "ranges": [
+            [
+              0,
+              9,
+              "no strobe (light on)"
+            ],
+            [
+              10,
+              255,
+              "strobe, slow to fast"
+            ]
+          ]
+        },
+        {
+          "name": "Programs",
+          "ranges": [
+            [
+              0,
+              59,
+              "DMX (no programs)"
+            ],
+            [
+              60,
+              159,
+              "auto programs"
+            ],
+            [
+              160,
+              255,
+              "sound programs"
+            ]
+          ]
+        },
+        {
+          "name": "Program speed",
+          "ranges": [
+            [
+              0,
+              255,
+              "slow to fast"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
